@@ -4,7 +4,9 @@
 
 ![潮風小港 · 黄昏全景](docs/screenshots/02-harbor-golden.png)
 
-**在线体验**：在项目目录运行 `pnpm dev`，打开 <http://127.0.0.1:5173/>（本机开发服务已在运行）。
+**在线体验**：<https://shiokaze-harbor.pages.dev/>（Cloudflare Pages 全球加速，可直接分享）
+
+本地开发：在项目目录运行 `pnpm dev`，打开 <http://127.0.0.1:5173/>。
 
 ---
 
@@ -150,6 +152,18 @@ pnpm build
 # 预览生产构建 → http://127.0.0.1:4173/
 pnpm preview
 ```
+
+### 部署到 Cloudflare Pages
+
+项目已部署在 Cloudflare Pages：**<https://shiokaze-harbor.pages.dev/>**（项目名 `shiokaze-harbor`，生产分支 `main`）。
+
+```bash
+# 使用本机已登录的 wrangler（OAuth）重新部署
+pnpm build
+wrangler pages deploy dist --project-name shiokaze-harbor --branch main --commit-dirty=true
+```
+
+> 首次部署前需创建项目：`wrangler pages project create shiokaze-harbor --production-branch main`。修改源码后重新执行上面的命令即可更新线上版本；`dist/` 与 `docs/` 中展示图相互独立，README 里的截图/视频链接仍指向仓库内文件。
 
 > 若 `pnpm` 首次运行卡在 `Verifying lockfile...`，仓库已在 `.npmrc` 与 `pnpm-workspace.yaml` 中关闭 `verifyDepsBeforeRun`（该项会触发联网校验）；也可直接执行 `./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/vite build`。
 
