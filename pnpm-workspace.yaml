@@ -1,0 +1,9 @@
+packages:
+  - "."
+
+# Skip pnpm 12's lockfile-verification step before `pnpm run` scripts:
+# in this offline-friendly setup it would otherwise hit the registry and hang.
+verifyDepsBeforeRun: false
+
+minimumReleaseAgeExclude:
+  - vite@8.4.3
